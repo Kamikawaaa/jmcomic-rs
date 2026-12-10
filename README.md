@@ -1,6 +1,6 @@
 # JMComic Downloader
 
-这是由 Kamikawa 独立开发和维护的 JMComic 下载器，包含 Rust 命令行工具与 Tauri 图形界面，支持 Windows、Linux 和 Android。项目支持查询作品与章节、并发下载、失败重试、代理与 Cookie 配置、图片分片还原，并可导出图片目录、ZIP 或 PDF。
+这是由 Kamikawa 开发和维护的 JMComic 下载器，包含 Rust 命令行工具与 Tauri 图形界面，支持 Windows、Linux 和 Android。项目支持查询作品与章节、并发下载、失败重试、代理与 Cookie 配置、图片分片还原，并可导出图片目录、ZIP 或 PDF。
 
 本项目以独立仓库发布，当前实现下载和基础作品/章节信息查询。搜索、账号、收藏夹、评论、移动端 API 和插件接口不在当前功能范围内。
 

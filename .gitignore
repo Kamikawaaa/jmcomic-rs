@@ -1,0 +1,7 @@
+/target/
+/downloads/
+/jmcomic.toml
+/gui/node_modules/
+/gui/dist/
+/gui/src-tauri/target/
+/gui/src-tauri/gen/android/

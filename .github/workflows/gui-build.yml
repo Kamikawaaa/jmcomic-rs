@@ -66,8 +66,8 @@ jobs:
       - uses: android-actions/setup-android@v3
       - name: Install Android SDK and NDK
         run: |
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
-          echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.0.12077973"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/27.0.12077973" >> "$GITHUB_ENV"
       - name: Install Rust Android target
         run: rustup target add aarch64-linux-android
       - run: npm ci
@@ -76,6 +76,9 @@ jobs:
         working-directory: gui
       - run: npm run tauri:android:build -- --apk --debug --target aarch64
         working-directory: gui
+        env:
+          CARGO_PROFILE_DEV_STRIP: debuginfo
+          CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS: "-C link-arg=-Wl,-z,max-page-size=16384"
       - uses: actions/upload-artifact@v4
         with:
           name: JMComic-Downloader-android-debug-apk

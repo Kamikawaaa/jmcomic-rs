@@ -89,14 +89,16 @@ npm run tauri:build
 
 Linux 需要安装 Tauri 2 所需的 WebKitGTK、GTK 和 AppIndicator 开发库。构建产物位于 `gui/src-tauri/target/release/bundle/`。Windows 安装包应在 Windows 环境构建。
 
-Android 需要 Android SDK、Android NDK 和 Rust Android target，并设置 `ANDROID_HOME` 与 `NDK_HOME`。首次生成 Android 工程并构建 APK：
+Android ARM64 测试包可在 [GitHub Releases](https://github.com/Kamikawaaa/jmcomic-rs/releases) 下载。自行构建需要 Android SDK、Android NDK 和 Rust Android target，并设置 `ANDROID_HOME` 与 `NDK_HOME`。在 `gui` 目录首次生成 Android 工程并构建 APK：
 
 ```sh
 npm run tauri:android:init
-npm run tauri:android:build:debug
+CARGO_PROFILE_DEV_STRIP=debuginfo \
+CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384" \
+  npm run tauri:android:build:debug -- --target aarch64
 ```
 
-这条命令会构建用于安装测试的 debug APK。正式发布的 Android 包还需要配置发布签名。
+这条命令会在 `gui/src-tauri/gen/android/app/build/outputs/apk/universal/debug/` 生成使用 Android 调试签名的 APK。
 
 桌面版默认把文件保存到应用数据目录，Android 版默认保存到应用专属外部存储的 `Download/JMComic/downloads` 目录。Android 系统会将此目录与应用隔离，卸载应用会删除其中的文件。桌面版可以在界面里选择其他目录。
 
@@ -106,4 +108,4 @@ npm run tauri:android:build:debug
 
 ## 许可证与致谢
 
-本项目采用 MIT 许可证。详见 [LICENSE](LICENSE)。
+本项目采用 MIT 许可证。下载流程参考了 hect0x7 的 [JMComic-Crawler-Python](https://github.com/hect0x7/JMComic-Crawler-Python)。版权声明见 [LICENSE](LICENSE)。

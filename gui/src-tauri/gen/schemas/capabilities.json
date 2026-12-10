@@ -1,1 +1,1 @@
-{"default":{"identifier":"default","description":"Default capabilities for the downloader window","local":true,"windows":["main"],"permissions":["core:default","dialog:allow-open"]}}
+{"default":{"identifier":"default","description":"Default capabilities for the downloader window","local":true,"windows":["main"],"permissions":["core:default","dialog:allow-open",{"identifier":"opener:allow-open-url","allow":[{"url":"https://github.com/Kamikawaaa"},{"url":"https://github.com/Kamikawaaa/jmcomic-rs"}]}]}}

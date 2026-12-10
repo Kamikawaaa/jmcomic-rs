@@ -3,5 +3,15 @@
   "identifier": "default",
   "description": "Default capabilities for the downloader window",
   "windows": ["main"],
-  "permissions": ["core:default", "dialog:allow-open", "opener:allow-open-url"]
+  "permissions": [
+    "core:default",
+    "dialog:allow-open",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://github.com/Kamikawaaa" },
+        { "url": "https://github.com/Kamikawaaa/jmcomic-rs" }
+      ]
+    }
+  ]
 }
